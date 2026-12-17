@@ -1,0 +1,16 @@
+/* ===== Colors taken from the poster =====
+   Every other CSS file uses these names, so a color only has to be changed here. */
+:root {
+  --bg: #030806;          /* almost-black green (the space background) */
+  --surface: #0b1a14;     /* dark green (the planet) */
+  --surface-2: #12271e;
+  --neon: #3dffa2;        /* glowing neon green (the planet's fire) */
+  --neon-soft: #9dffd0;
+  --neon-dim: rgba(61, 255, 162, 0.35);   /* see-through green, for borders */
+  --glow: rgba(61, 255, 162, 0.2);        /* the color of all glows – lower the last number for less glow */
+  --text: #ffffff;        /* white band names */
+  --muted: #8fb3a3;
+
+  /* Font for band names and big titles (looks like the poster) */
+  --font-poster: "Anton", Impact, "Arial Narrow", sans-serif;
+}

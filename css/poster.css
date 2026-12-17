@@ -1,0 +1,64 @@
+/* ===== Poster page: ONE card with all three days, for a screenshot =====
+   It uses the same band styles as the Lineup page (lineup.css), with
+   tighter spacing so the text can be as big as possible.
+   Like the Lineup page, all sizes are in "em": js/poster-view.js picks the
+   biggest base size at which the page fits on the screen without scrolling. */
+
+.poster {
+  font-size: 12px;   /* the base size – js/poster-view.js changes it */
+}
+
+/* The card: same glowing look as the Lineup cards (class "planet"), less padding */
+.poster .poster-card {
+  margin: 0;
+  padding: 0.7em 0.8em 0.8em;
+  border-radius: 1.6em;
+}
+
+/* "♥ must see · ★ nice to see" at the top of the card */
+.poster-legend {
+  margin: 0 0 0.5em;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+/* --- Tighter spacing than the Lineup page --- */
+.poster .day-head { margin: 0 0 0.15em; }
+.poster .day-name { font-size: 1.8em; }
+.poster .tier { line-height: 1.18; }
+.poster .tier-0 { font-size: 1.7em; }
+.poster .tier-1 { font-size: 1.25em; }
+.poster .tier-2 { font-size: 1em; margin-bottom: 0.2em; }
+.poster .tier-3 { font-size: 0.85em; margin-bottom: 0; }
+.poster .tier-divider { margin: 0.3em auto; }
+
+/* --- Days: one under another, with a glowing line between them --- */
+.poster-day + .poster-day {
+  margin-top: 0.6em;
+  padding-top: 0.5em;
+  border-top: 1px solid var(--neon-dim);
+}
+
+/* No footer line on this page – it doesn't belong in the screenshot */
+body[data-tab="poster"] .site-footer { display: none; }
+body[data-tab="poster"] main { padding-bottom: 10px; }
+
+/* --- Big screens: the three days side by side inside the one card --- */
+@media (min-width: 900px) {
+  body[data-tab="poster"] main { max-width: 1400px; }
+
+  #poster-days {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 1.2em;
+  }
+  .poster-day + .poster-day {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 1.2em;
+    border-top: 0;
+    border-left: 1px solid var(--neon-dim);
+  }
+}

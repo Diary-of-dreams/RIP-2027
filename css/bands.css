@@ -1,0 +1,97 @@
+/* ===== The band list and the "Must see" / "Nice to see" buttons ===== */
+.band-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.band {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  border-left: 4px solid transparent;
+  border-radius: 12px;
+  padding: 10px 10px 10px 14px;
+}
+.band.is-must { border-left-color: var(--neon); }
+.band.is-nice { border-left-color: var(--neon-soft); border-left-style: dashed; }
+
+/* The headliner row: a bit of green light behind it */
+.band.is-headliner {
+  background: linear-gradient(100deg, rgba(61, 255, 162, 0.14), var(--surface) 70%);
+  border-top-color: var(--neon-dim);
+  border-right-color: var(--neon-dim);
+  border-bottom-color: var(--neon-dim);
+}
+.headliner-badge {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--neon);
+  color: var(--bg);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+.band-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  text-transform: uppercase;   /* like the poster */
+  letter-spacing: 0.02em;
+  font-size: 1rem;
+  overflow-wrap: break-word;   /* only break a name if it really doesn't fit */
+}
+
+/* "aka The Butcher Sisters" – small grey line under the name */
+.band-aka {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.marks {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.mark {
+  min-height: 40px;       /* big enough for a finger */
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--neon-dim);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mark-must[aria-pressed="true"] {
+  background: var(--neon);
+  border-color: var(--neon);
+  color: var(--bg);
+  box-shadow: 0 0 8px var(--glow);
+}
+.mark-nice[aria-pressed="true"] {
+  border-color: var(--neon-soft);
+  color: var(--neon-soft);
+  background: rgba(157, 255, 208, 0.08);
+}
+
+/* Very small phones: put the two buttons under each other,
+   so the band name has more room and doesn't break in the middle */
+@media (max-width: 360px) {
+  .marks { flex-direction: column; }
+  .mark { min-height: 34px; padding: 4px 8px; font-size: 0.74rem; }
+  .band-name { font-size: 0.92rem; }
+}

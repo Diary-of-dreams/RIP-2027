@@ -1,0 +1,52 @@
+/* ===== The page background: space =====
+   Everything sits in <div class="space"> at the top of index.html.
+   It's fixed to the screen (doesn't scroll) and sits behind the page (z-index: -1).
+
+   Layer 1: .space-stars   – a starfield, drawn ONCE by js/starfield.js (cheap for phones)
+            .space-twinkle – a few stars that slowly twinkle
+   Layer 2+3: .space-planet – the planet and its flame-like glow
+            (its look comes from the planet-*.css file) */
+
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;   /* never blocks taps */
+}
+
+/* --- Layer 1: stars --- */
+.space-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* width and height are set by js/starfield.js */
+}
+
+.space-twinkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px 1px rgba(157, 255, 208, 0.6);
+  opacity: 0.2;
+  /* only "opacity" changes – phones can animate that very smoothly */
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.15; }
+  to   { opacity: 0.9; }
+}
+
+/* --- Layer 2 + 3: the planet (size and position are set in planet-*.css) --- */
+.space-planet {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+/* People who turned off animations on their phone get still stars */
+@media (prefers-reduced-motion: reduce) {
+  .space-twinkle { animation: none; opacity: 0.6; }
+}

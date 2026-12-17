@@ -1,0 +1,38 @@
+/* ===== Header ("Rock im Park 2027") and footer ===== */
+/* Kept short ("ROCK IM PARK 2027" on one line), so the lineup has room to fit on one screen */
+.site-header {
+  text-align: center;
+  padding: 14px 16px 6px;
+}
+.kicker {
+  color: var(--text);
+  font-size: 0.62em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.15em;
+  text-shadow: none;
+  margin-right: 0.15em;
+}
+.site-header h1 {
+  margin: 0;
+  font-family: var(--font-poster);
+  font-size: 2.3rem;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--neon);
+  text-shadow: 0 0 12px var(--glow);
+}
+.dates {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 8px 16px 32px;
+}

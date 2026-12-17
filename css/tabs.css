@@ -1,0 +1,39 @@
+/* ===== Day tabs (they stick to the top while scrolling) ===== */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr 1fr 1fr;   /* 5 tabs, "Lineup" and "Poster" a bit wider */
+  gap: 5px;
+  padding: 7px 8px;
+  background: rgba(3, 8, 6, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--surface-2);
+}
+.tab {
+  background: var(--surface);
+  border: 2px solid var(--surface-2);
+  border-radius: 12px;
+  padding: 6px 2px;   /* still easy to tap (about 46px tall) */
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.tab span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tab[aria-selected="true"] {
+  background: var(--neon);
+  border-color: var(--neon);
+  color: var(--bg);
+  box-shadow: 0 0 10px var(--glow);
+}
+.tab[aria-selected="true"] span { color: var(--bg); }

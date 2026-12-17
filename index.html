@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030806">
+  <title>Rock im Park 2027 – Our Plan</title>
+
+  <!-- "Anton": a tall, heavy font that looks like the poster's band names -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+
+  <!-- variables.css must be first: the other files use its colors -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/background.css">
+  <link rel="stylesheet" href="css/planet.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/tabs.css">
+  <link rel="stylesheet" href="css/search.css">
+  <link rel="stylesheet" href="css/filters.css">
+  <link rel="stylesheet" href="css/bands.css">
+  <link rel="stylesheet" href="css/lineup.css">
+  <link rel="stylesheet" href="css/poster.css">
+</head>
+<body>
+  <!-- The space background (stars + planet). aria-hidden: screen readers skip it. -->
+  <div class="space" aria-hidden="true">
+    <canvas class="space-stars"></canvas>
+    <div class="space-planet"></div>
+  </div>
+
+  <header class="site-header">
+    <h1><span class="kicker">Rock im Park</span> 2027</h1>
+    <p class="dates">[ 4.–6. June · Nürnberg ]</p>
+  </header>
+
+  <!-- The tabs. JavaScript switches between them. -->
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button class="tab" role="tab" data-tab="lineup">Lineup<span>All days</span></button>
+    <button class="tab" role="tab" data-tab="poster">Poster<span>🤘</span></button>
+    <button class="tab" role="tab" data-tab="Friday">Fri<span>4 June</span></button>
+    <button class="tab" role="tab" data-tab="Saturday">Sat<span>5 June</span></button>
+    <button class="tab" role="tab" data-tab="Sunday">Sun<span>6 June</span></button>
+  </nav>
+
+  <main>
+    <!-- ===== Main page: the poster-style lineup (read only) ===== -->
+    <section id="lineup-page" class="lineup" role="tabpanel" hidden>
+      <div class="lineup-intro">
+        <h2 class="lineup-title">My Lineup</h2>
+        <p id="lineup-summary" class="lineup-summary"></p>
+      </div>
+      <div id="lineup-days"></div>
+    </section>
+
+    <!-- ===== Poster page: one card with everything, made for a screenshot (read only) ===== -->
+    <section id="poster-page" class="poster" role="tabpanel" hidden>
+      <article class="planet poster-card">
+        <p class="poster-legend">
+          <span class="summary-must">♥&#xFE0E; must see</span> ·
+          <span class="summary-nice">★ nice to see</span>
+        </p>
+        <div id="poster-days"></div>
+      </article>
+    </section>
+
+    <!-- ===== Day page: pick bands for one day ===== -->
+    <section id="day-page" role="tabpanel" hidden>
+      <!-- Search bar: type to show only the matching bands -->
+      <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <line x1="15.5" y1="15.5" x2="21" y2="21" />
+        </svg>
+        <input id="band-search" class="search-input" type="search"
+               placeholder="Search a band…" aria-label="Search a band"
+               autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✕</button>
+      </div>
+
+      <!-- Filter buttons: show all bands, or only the ones I marked -->
+      <div class="filters" aria-label="Filter bands">
+        <button class="filter" data-filter="all">All <span class="count" data-count="all"></span></button>
+        <button class="filter" data-filter="must">Must see <span class="count" data-count="must"></span></button>
+        <button class="filter" data-filter="nice">Nice to see <span class="count" data-count="nice"></span></button>
+      </div>
+
+      <ul id="band-list" class="band-list"></ul>
+    </section>
+
+    <p id="message" class="message" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    Your marks are saved only on this phone/browser.
+  </footer>
+
+  <!-- type="module" lets the JS files import each other. controller.js loads the rest. -->
+  <script type="module" src="js/controller.js"></script>
+</body>
+</html>

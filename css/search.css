@@ -1,0 +1,73 @@
+/* ===== Search bar (on the day pages, above the filters) ===== */
+.search {
+  position: relative;          /* so the icon and ✕ can sit inside the box */
+  margin: 4px 0 10px;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 44px 10px 42px;   /* room for the 🔍 on the left and ✕ on the right */
+  background: var(--surface);
+  border: 1.5px solid var(--surface-2);
+  border-radius: 999px;
+  color: var(--text);
+  /* 16px or more: below that, iPhones zoom in when you tap the box */
+  font: inherit;
+  font-size: 16px;
+  -webkit-appearance: none;
+          appearance: none;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus {
+  outline: none;
+  border-color: var(--neon);
+  box-shadow: 0 0 8px var(--glow);
+}
+/* Hide the browser's own little ✕ – we have our own, bigger one */
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+/* The magnifying glass (drawn as an SVG in index.html) */
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  pointer-events: none;   /* taps go to the input under it */
+}
+.search:focus-within .search-icon { stroke: var(--neon); }
+
+/* ✕ – clears the search */
+.search-clear {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.search-clear[hidden] { display: none; }
+
+/* Buttons inside the "nothing found" message, e.g. "Sunday →" */
+.message-action {
+  margin: 6px 4px 0;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1.5px solid var(--neon-dim);
+  border-radius: 999px;
+  color: var(--neon);
+  font-size: 0.9rem;
+  font-weight: 700;
+}

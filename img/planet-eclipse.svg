@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- Option A "Eclipse": a dark planet lit from the top-left.
+       The glowing edge is brightest on the lit side and fades away on the other side. -->
+  <defs>
+    <!-- Rough, flame-like edge: random noise pushes the ring's edge around -->
+    <filter id="flame" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="3" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="55" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feGaussianBlur in="rough" stdDeviation="5"/>
+    </filter>
+    <!-- Wide, soft halo -->
+    <filter id="halo" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <!-- Light comes from the top-left -->
+    <linearGradient id="rim" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+      <stop offset="0" stop-color="#9dffd0" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#3dffa2" stop-opacity="0.55"/>
+      <stop offset="0.75" stop-color="#3dffa2" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3dffa2" stop-opacity="0"/>
+    </linearGradient>
+    <!-- The planet's surface: a little lighter where the light hits -->
+    <radialGradient id="surface" cx="0.36" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#0e261c"/>
+      <stop offset="0.55" stop-color="#06120d"/>
+      <stop offset="1" stop-color="#020504"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="500" cy="500" r="365" fill="none" stroke="url(#rim)" stroke-width="70" filter="url(#halo)" opacity="0.55"/>
+  <circle cx="500" cy="500" r="352" fill="none" stroke="url(#rim)" stroke-width="26" filter="url(#flame)"/>
+  <circle cx="500" cy="500" r="346" fill="url(#surface)"/>
+</svg>
